@@ -8,7 +8,7 @@ The interface defaults to English and supports French and Spanish. The first lau
 
 1. Extract the archive from Claude if it arrived as a ZIP.
 2. Open the app and select `conversations.json`, or drop the file onto the window.
-3. Pick a conversation from the sidebar. Use **Exporter TXT** or **Exporter MD** to save just that chat.
+3. Pick a conversation from the sidebar. Use **Export TXT** or **Export MD** to save just that chat.
 
 ## Preferences
 
@@ -20,15 +20,19 @@ Messages you sent or received can be incomplete, missing, or look different from
 
 ## Desktop packages
 
-The **Build desktop packages** workflow provides packages under **Actions** on GitHub.
+The **v0.2.0 release** includes the Windows portable ZIP and Linux AppImage under **Releases → Assets**.
 
-| Platform | Architecture | Package |
-| --- | --- | --- |
-| Windows 11 | x64 | NSIS installer or portable ZIP |
-| Linux | x64 | AppImage |
-| macOS | Apple Silicon and Intel | ZIP with the app bundle |
+| Platform | Architecture | Package | Where to find it |
+| --- | --- | --- | --- |
+| Windows 11 | x64 | Portable ZIP | Releases |
+| Linux | x64 | AppImage | Releases |
+| macOS | Apple Silicon and Intel | ZIP containing the `.app` | GitHub Actions, for testing |
 
-For the Windows portable build, extract the entire ZIP and run the executable inside. The Windows builds and Linux AppImage are unsigned. The macOS builds are ad hoc signed for local testing and are not notarized. macOS may block a downloaded copy. Building directly from the source is an alternative for development. On Linux, make the AppImage executable before opening it. Some distributions require FUSE 2 to mount it.
+For Windows, extract the entire ZIP and run the executable inside. On Linux, make the AppImage executable before opening it. Some distributions require FUSE 2 to mount it.
+
+The **Build desktop packages** workflow also builds a Windows NSIS installer and separate macOS ZIPs. To find the Mac builds, go to **Actions → Build desktop packages**, open a successful run, and look under **Artifacts** for `macos-arm64` (Apple Silicon) or `macos-x64` (Intel).
+
+The macOS builds are ad hoc signed for testing. They have not been tested on a Mac or notarized by Apple, so macOS may block a downloaded copy. The Windows builds and Linux AppImage are unsigned.
 
 ## Develop locally
 
