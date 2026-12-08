@@ -1,6 +1,6 @@
-const { app, BrowserWindow, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu } = require('electron');
 const path = require('node:path');
-const { fileURLToPath } = require('node:url');
+const { fileURLToPath, pathToFileURL } = require('node:url');
 
 const page = path.join(__dirname, 'index.html');
 const title = 'Claude Export Viewer';
@@ -18,7 +18,8 @@ function createWindow() {
       sandbox: true,
       nodeIntegration: false,
       spellcheck: false,
-      partition: 'viewer'
+      partition: 'persist:viewer',
+      preload: path.join(__dirname, 'preload.cjs')
     }
   });
 
@@ -35,17 +36,42 @@ function createWindow() {
     respond({ cancel: !localAsset && url.protocol !== 'blob:' });
   });
 
-  const menu = Menu.buildFromTemplate([
-    ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
-    { role: 'fileMenu' },
-    { role: 'editMenu' },
-    { label: 'View', submenu: [{ role: 'resetZoom' }, { role: 'zoomIn' }, { role: 'zoomOut' }] }
-  ]);
-  Menu.setApplicationMenu(menu);
   window.loadFile(page);
 }
 
-app.whenReady().then(() => {
+function setMenu(labels) {
+  const [file, edit, view, close, quit, undo, redo, cut, copy, paste, selectAll,
+    resetZoom, zoomIn, zoomOut, hide, hideOthers, unhide] = labels;
+  const isMac = process.platform === 'darwin';
+  const macMenu = { label: title, submenu: [
+    { role: 'hide', label: hide },
+    { role: 'hideOthers', label: hideOthers },
+    { role: 'unhide', label: unhide },
+    { type: 'separator' },
+    { role: 'quit', label: quit }
+  ] };
+  Menu.setApplicationMenu(Menu.buildFromTemplate([
+    ...(isMac ? [macMenu] : []),
+    { label: file, submenu: [{ role: isMac ? 'close' : 'quit', label: isMac ? close : quit }] },
+    { label: edit, submenu: [
+      { role: 'undo', label: undo }, { role: 'redo', label: redo }, { type: 'separator' },
+      { role: 'cut', label: cut }, { role: 'copy', label: copy }, { role: 'paste', label: paste },
+      { role: 'selectAll', label: selectAll }
+    ] },
+    { label: view, submenu: [
+      { role: 'resetZoom', label: resetZoom }, { role: 'zoomIn', label: zoomIn }, { role: 'zoomOut', label: zoomOut }
+    ] }
+  ]));
+}
+
+app.whenReady().then(async () => {
+  const { languages, words } = await import('./i18n.mjs');
+  setMenu(words('en').menu);
+  ipcMain.on('menu-language', (event, language) => {
+    if (event.senderFrame?.url === pathToFileURL(page).href && languages.includes(language)) {
+      setMenu(words(language).menu);
+    }
+  });
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

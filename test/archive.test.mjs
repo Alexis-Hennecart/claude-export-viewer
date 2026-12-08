@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exportName, fold, parseArchive, transcript } from '../src/archive.mjs';
+import { authorName, exportName, fold, parseArchive, transcript } from '../src/archive.mjs';
 
 const archive = [
   {
@@ -26,7 +26,7 @@ test('reads text blocks and legacy text in source order', () => {
   const [chat, empty] = parseArchive('\uFEFF' + JSON.stringify(archive));
   assert.equal(chat.name, 'Échange sur les étoiles');
   assert.equal(chat.date, '2026-01-02T10:00:00.000Z');
-  assert.deepEqual(chat.messages.map(({ author, text }) => [author, text]), [
+  assert.deepEqual(chat.messages.map(message => [authorName(message, 'fr'), message.text]), [
     ['Vous', 'Bonjour !'],
     ['Claude', 'Voici un **exemple**.\n\n```js\n42\n```'],
     ['Claude', 'Legacy message']
@@ -49,9 +49,9 @@ test('accepts a wrapped or standalone conversation and rejects unrelated data', 
 
 test('exports a complete transcript and a portable filename', () => {
   const [chat] = parseArchive(JSON.stringify(archive));
-  assert.match(transcript(chat, 'md'), /^# Échange sur les étoiles\n\n## Vous\n\nBonjour !/u);
-  assert.match(transcript(chat, 'md'), /```js\n42\n```/u);
-  assert.match(transcript(chat, 'txt'), /Vous\nBonjour !\n\nClaude/u);
+  assert.match(transcript(chat, 'md', 'fr'), /^# Échange sur les étoiles\n\n## Vous\n\nBonjour !/u);
+  assert.match(transcript(chat, 'md', 'fr'), /```js\n42\n```/u);
+  assert.match(transcript(chat, 'txt', 'fr'), /Vous\nBonjour !\n\nClaude/u);
   assert.equal(exportName('Projet: capteur/a', 'txt'), 'Projet_ capteur_a.txt');
   assert.equal(exportName('NUL', 'md'), '_NUL.md');
   assert.equal(exportName('...', 'txt'), 'conversation.txt');

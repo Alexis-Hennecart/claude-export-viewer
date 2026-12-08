@@ -122,3 +122,29 @@ body.dragging .drop-area { background: var(--panel); border-color: var(--accent)
   .reader { grid-template-columns: minmax(10rem, 32%) minmax(0, 1fr); }
   .chat-heading { align-items: flex-start; flex-direction: column; }
 }
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.icon-button { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; padding: 0; font-size: 1.25rem; }
+#preferences {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+  background: var(--canvas);
+  color: var(--ink);
+  overflow: auto;
+}
+#preferences::backdrop { background: rgb(0 0 0 / 48%); }
+#preferences-form { display: grid; gap: .95rem; }
+#preferences-title { font-size: 1.35rem; }
+.preference-field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 43%); align-items: center; gap: .75rem; font-weight: 650; }
+.preference-field select { font: inherit; font-weight: 400; color: var(--ink); background: var(--canvas); border: 1px solid var(--line); border-radius: .5rem; padding: .45rem .65rem; }
+.preference-note { padding: .9rem 1rem; border: 1px solid var(--line); background: var(--panel); border-radius: .65rem; }
+.preference-note h3 { font-size: .98rem; margin: 0 0 .35rem; }
+.preference-note p { color: var(--muted); }
+.acknowledgment { display: flex; align-items: center; gap: .55rem; margin-top: .8rem; cursor: pointer; }
+.acknowledgment input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+.dialog-actions { display: flex; justify-content: flex-end; }
+.button:disabled { background: var(--panel); border-color: var(--line); color: var(--muted); opacity: .7; cursor: default; }

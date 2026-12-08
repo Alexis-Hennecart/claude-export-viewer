@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,9 @@
     <div class="brand"><span class="brand-icon" aria-hidden="true"></span><h1>Claude Export Viewer</h1></div>
     <div class="file-actions">
       <span id="file-name"></span>
-      <button id="open" class="button" type="button" aria-keyshortcuts="Control+O Meta+O">Ouvrir un export</button>
+      <button id="open" class="button" type="button" aria-keyshortcuts="Control+O Meta+O" data-text="open">Open export</button>
+      <button id="theme-toggle" class="button icon-button" type="button" aria-label="Switch to dark theme"><span aria-hidden="true">☾</span></button>
+      <button id="settings" class="button icon-button" type="button" data-label="settings" aria-haspopup="dialog"><span aria-hidden="true">⚙</span></button>
       <input id="file" type="file" accept=".json,application/json" hidden>
     </div>
   </header>
@@ -22,20 +24,20 @@
 
   <main id="welcome" class="welcome">
     <div class="drop-area">
-      <h2>Ouvrir des conversations</h2>
-      <p>Choisissez le fichier <code>conversations.json</code> ou glissez-le dans cette fenêtre. Si vous avez reçu un ZIP, extrayez-le d’abord.</p>
-      <button id="choose" class="button primary" type="button">Choisir le JSON</button>
-      <p class="privacy">Lecture locale et hors ligne</p>
+      <h2 data-text="welcome">Open conversations</h2>
+      <p data-text="instructions"></p>
+      <button id="choose" class="button primary" type="button" data-text="choose">Choose JSON</button>
+      <p class="privacy" data-text="privacy"></p>
     </div>
   </main>
 
   <main id="reader" class="reader" hidden>
     <aside class="sidebar">
-      <h2 class="sidebar-title">Conversations</h2>
-      <label class="sr-only" for="search">Rechercher dans les conversations</label>
-      <input id="search" type="search" placeholder="Titre ou mot-clé">
+      <h2 class="sidebar-title" data-text="conversations">Conversations</h2>
+      <label class="sr-only" for="search" data-text="search">Search conversations</label>
+      <input id="search" type="search" data-placeholder="placeholder">
       <p id="count" aria-live="polite"></p>
-      <nav id="list" aria-label="Conversations"></nav>
+      <nav id="list" data-label="conversations"></nav>
     </aside>
     <section id="chat" class="chat" aria-labelledby="title" hidden>
       <header class="chat-heading">
@@ -43,16 +45,54 @@
           <h2 id="title" tabindex="-1"></h2>
           <p id="details"></p>
         </div>
-        <div class="export-actions" role="group" aria-label="Exporter la conversation">
-          <button type="button" class="button" data-export="txt">Exporter TXT</button>
-          <button type="button" class="button" data-export="md">Exporter MD</button>
+        <div class="export-actions" role="group" data-label="export">
+          <button type="button" class="button" data-export="txt" data-text="txt">Export TXT</button>
+          <button type="button" class="button" data-export="md" data-text="md">Export MD</button>
         </div>
       </header>
       <div id="thread-scroll" class="thread-scroll">
         <div id="messages" class="thread"></div>
       </div>
     </section>
-    <p id="no-results" class="no-results" hidden>Aucune conversation ne correspond à la recherche.</p>
+    <p id="no-results" class="no-results" data-text="noResults" hidden></p>
   </main>
+  <dialog id="preferences" aria-labelledby="preferences-title">
+    <form id="preferences-form">
+      <h2 id="preferences-title"></h2>
+      <label class="preference-field">
+        <span data-text="language">Language</span>
+        <select id="language" autofocus>
+          <option value="en" lang="en">English</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+      </label>
+      <section id="onboarding" class="preference-note" aria-labelledby="limitations">
+        <h3 id="limitations" data-text="limitations"></h3>
+        <p data-text="notice"></p>
+        <label class="acknowledgment">
+          <input id="acknowledge" type="checkbox">
+          <span data-text="acknowledge">I understand</span>
+        </label>
+      </section>
+      <label class="preference-field">
+        <span data-text="theme">Theme</span>
+        <select id="theme">
+          <option value="system" data-text="system">System</option>
+          <option value="light" data-text="light">Light</option>
+          <option value="dark" data-text="dark">Dark</option>
+        </select>
+      </label>
+      <section id="about" class="preference-note" aria-labelledby="about-title" hidden>
+        <h3 id="about-title" data-text="about">About</h3>
+        <p>Claude Export Viewer <span id="version"></span></p>
+        <p data-text="independent"></p>
+      </section>
+      <footer class="dialog-actions">
+        <button id="finish" class="button primary" type="submit" data-text="finish" disabled>Continue</button>
+        <button id="close-settings" class="button primary" type="button" data-text="close" hidden>Close</button>
+      </footer>
+    </form>
+  </dialog>
 </body>
 </html>

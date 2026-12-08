@@ -1,6 +1,6 @@
 {
   "name": "claude-export-viewer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "A local desktop viewer for Claude conversation exports.",
   "license": "MIT",
@@ -25,7 +25,9 @@
       "src/renderer.bundle.js",
       "LICENSE",
       "build/icon.png",
-      "build/THIRD_PARTY_NOTICES.txt"
+      "build/THIRD_PARTY_NOTICES.txt",
+      "src/preload.cjs",
+      "src/i18n.mjs"
     ],
     "directories": {
       "output": "dist"
