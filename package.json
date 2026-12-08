@@ -1,0 +1,69 @@
+{
+  "name": "claude-export-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local desktop viewer for Claude conversation exports.",
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test",
+    "dist": "npm run build && electron-builder --publish never"
+  },
+  "build": {
+    "appId": "io.github.claudeexportviewer.desktop",
+    "productName": "Claude Export Viewer",
+    "artifactName": "Claude-Export-Viewer-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "src/main.cjs",
+      "src/index.html",
+      "src/style.css",
+      "src/renderer.bundle.js",
+      "LICENSE",
+      "build/icon.png",
+      "build/THIRD_PARTY_NOTICES.txt"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "syncDesktopName": true
+    },
+    "mac": {
+      "target": "zip",
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "notarize": false,
+      "hardenedRuntime": false
+    },
+    "npmRebuild": false
+  },
+  "devDependencies": {
+    "dompurify": "3.5.1",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "marked": "18.4.1"
+  },
+  "productName": "Claude Export Viewer",
+  "desktopName": "claude-export-viewer.desktop",
+  "author": "Claude Export Viewer contributors",
+  "overrides": {
+    "tar": "8.1.5"
+  }
+}

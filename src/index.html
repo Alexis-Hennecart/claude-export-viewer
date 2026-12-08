@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Claude Export Viewer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="renderer.bundle.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"></span><h1>Claude Export Viewer</h1></div>
+    <div class="file-actions">
+      <span id="file-name"></span>
+      <button id="open" class="button" type="button" aria-keyshortcuts="Control+O Meta+O">Ouvrir un export</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <p id="status" role="status" hidden></p>
+
+  <main id="welcome" class="welcome">
+    <div class="drop-area">
+      <h2>Ouvrir des conversations</h2>
+      <p>Choisissez le fichier <code>conversations.json</code> ou glissez-le dans cette fenêtre. Si vous avez reçu un ZIP, extrayez-le d’abord.</p>
+      <button id="choose" class="button primary" type="button">Choisir le JSON</button>
+      <p class="privacy">Lecture locale et hors ligne</p>
+    </div>
+  </main>
+
+  <main id="reader" class="reader" hidden>
+    <aside class="sidebar">
+      <h2 class="sidebar-title">Conversations</h2>
+      <label class="sr-only" for="search">Rechercher dans les conversations</label>
+      <input id="search" type="search" placeholder="Titre ou mot-clé">
+      <p id="count" aria-live="polite"></p>
+      <nav id="list" aria-label="Conversations"></nav>
+    </aside>
+    <section id="chat" class="chat" aria-labelledby="title" hidden>
+      <header class="chat-heading">
+        <div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="details"></p>
+        </div>
+        <div class="export-actions" role="group" aria-label="Exporter la conversation">
+          <button type="button" class="button" data-export="txt">Exporter TXT</button>
+          <button type="button" class="button" data-export="md">Exporter MD</button>
+        </div>
+      </header>
+      <div id="thread-scroll" class="thread-scroll">
+        <div id="messages" class="thread"></div>
+      </div>
+    </section>
+    <p id="no-results" class="no-results" hidden>Aucune conversation ne correspond à la recherche.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+src/renderer.bundle.js
+.DS_Store
+Thumbs.db
+*.log
+
+# Keep real export data and credentials out of Git.
+conversations*.json
+memories*.json
+exports/
+.env
+.env.*
+build/THIRD_PARTY_NOTICES.txt
