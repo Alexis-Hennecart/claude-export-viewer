@@ -4,6 +4,13 @@ Claude Export Viewer is a desktop app for reading Claude conversation exports lo
 
 The interface defaults to English and supports French and Spanish. The first launch follows the operating system's theme by default. Messages retain their order from the export. Markdown headings, lists, tables, and code blocks render directly in the conversation.
 
+## Interface preview
+
+The screenshot below shows the import screen in dark mode. Select `conversations.json` or drag it into the window to open your conversations.
+
+<img width="1917" height="1079" alt="image" src="https://github.com/user-attachments/assets/14adea9b-d4cd-40f7-b9da-19290ebdbe68" />
+
+
 ## Open an export
 
 1. Extract the archive from Claude if it arrived as a ZIP.
